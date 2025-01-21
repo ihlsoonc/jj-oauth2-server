@@ -1,0 +1,16 @@
+
+login cutom fetch 아니면 그냥 페치 
+
+localhost9001: href 9001 제거?
+
+
+첨부보기 오류
+대표관리 logout dialog인쯤 home으로
+ 
+
+
+kpcmain 
+
+get token오류시 라우팅오류
+local session telno still exiist.userid too
+

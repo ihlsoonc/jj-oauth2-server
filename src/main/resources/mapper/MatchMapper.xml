@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jinjin.kpcserver.mapper.MatchMapper">
+<mapper namespace="com.jinjin.kpcloginserver.mapper.MatchMapper">
 
     <!-- 입찰 상태 조회 -->
     <select id="getMatchStatus" parameterType="hashmap" resultType="hashmap">

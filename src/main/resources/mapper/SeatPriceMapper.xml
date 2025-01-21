@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jinjin.kpcserver.mapper.SeatPriceMapper">
+<mapper namespace="com.jinjin.kpcloginserver.mapper.SeatPriceMapper">
 
     <!-- 좌석별 가격 조회 -->
     <select id="getSeatPrices" parameterType="hashmap" resultType="hashmap">

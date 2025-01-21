@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jinjin.kpcserver.mapper.BidMapper">
+<mapper namespace="com.jinjin.kpcloginserver.mapper.BidMapper">
             
     <!-- 좌석번호별 입찰자 수와 최고 입찰 금액 조회 -->
 <select id="getBidsBySeatArray" parameterType="hashmap" resultType="hashmap">
