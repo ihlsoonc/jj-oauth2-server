@@ -1,9 +1,6 @@
 package com.jinjin.kpcloginserver.controller;
 
 
-import com.jinjin.kpcloginserver.jwt.service.GetJwtAccess;
-import com.jinjin.kpcloginserver.jwt.service.InsertJwtAccess;
-import com.jinjin.kpcloginserver.jwt.service.DeleteJwtAccess;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -13,6 +10,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.jinjin.kpcloginserver.common.jwt.service.DeleteJwtAccess;
+import com.jinjin.kpcloginserver.common.jwt.service.GetJwtAccess;
+import com.jinjin.kpcloginserver.common.jwt.service.InsertJwtAccess;
 
 import jakarta.servlet.http.HttpServletRequest;
 

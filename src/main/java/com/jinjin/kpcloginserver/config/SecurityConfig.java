@@ -44,14 +44,14 @@
 
  package com.jinjin.kpcloginserver.config;
 
-import com.jinjin.kpcloginserver.jwt.JwtProperties;
-import com.jinjin.kpcloginserver.filter.CustomLogoutFilter;
-import com.jinjin.kpcloginserver.filter.JWTFilter;
-import com.jinjin.kpcloginserver.filter.LoginFilter;
-import com.jinjin.kpcloginserver.filter.RequestLoggingFilter;
-import com.jinjin.kpcloginserver.jwt.repository.RefreshRepository;
-import com.jinjin.kpcloginserver.jwt.repository.AccessRepository;
-import com.jinjin.kpcloginserver.jwt.service.JWTUtil;
+import com.jinjin.kpcloginserver.common.filter.CustomLogoutFilter;
+import com.jinjin.kpcloginserver.common.filter.JWTFilter;
+import com.jinjin.kpcloginserver.common.filter.LoginFilter;
+import com.jinjin.kpcloginserver.common.filter.RequestLoggingFilter;
+import com.jinjin.kpcloginserver.common.jwt.JwtProperties;
+import com.jinjin.kpcloginserver.common.jwt.repository.AccessRepository;
+import com.jinjin.kpcloginserver.common.jwt.repository.RefreshRepository;
+import com.jinjin.kpcloginserver.common.jwt.service.JWTUtil;
 
 import org.springframework.core.env.Environment;
 import org.springframework.context.annotation.Bean;
@@ -164,18 +164,15 @@ public class SecurityConfig {
         http.authorizeHttpRequests(authorize -> authorize
                 .requestMatchers(mvc.pattern("/login")).permitAll()
                 .requestMatchers(mvc.pattern("/register")).permitAll()
-                .requestMatchers(mvc.pattern("/api/jwt/get-access")).permitAll()
                 .requestMatchers(mvc.pattern("/api/user/get-telno-count")).permitAll()
                 .requestMatchers(mvc.pattern("/api/user/get-email-count")).permitAll()
                 .requestMatchers(mvc.pattern("/api/sendsms/send-auth-code")).permitAll()
                 .requestMatchers(mvc.pattern("/api/sendsms/verify-code")).permitAll()
                 .requestMatchers(mvc.pattern("/reissue-access-token")).permitAll()
-                .requestMatchers(mvc.pattern("/api/pg**")).permitAll()
                 /* 
                 * client(vue) 프로그램 build 후 수행되는 path, .
                 */
-                .requestMatchers("/indexkpclogin.html","/indexkpcmain.html", "/indexkpcplayer.html","/indexkpctraining.html","/indexkpcoperation.html").permitAll() 
-                .requestMatchers("/kpclogin","/kpcmain","/kpcplayer","/kpctraining","/kpcoperation").permitAll() 
+                .requestMatchers("/kpclogin","/index.html").permitAll() 
                 .requestMatchers("/WEB-INF/**","/WEB-INF/views/**","/assets/**","/css/**", "/icons/**","/images/**","/favicon.ico").permitAll() 
                 .requestMatchers("/error/**").permitAll() // 에러 경로 허용
                 .anyRequest().authenticated()
