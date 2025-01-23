@@ -11,9 +11,6 @@
 
 # sql과 파라메터를 로깅하려면 yes 아니면 no
 sqlLogging: "yes"
- 
-# API 서버의 기본 URL (spring boot 수행port)
-baseUrl: "http://localhost:9001/api"
 
 
 # JWT 관련 설정
