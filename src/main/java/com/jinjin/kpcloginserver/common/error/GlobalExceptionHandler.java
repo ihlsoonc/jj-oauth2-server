@@ -142,17 +142,17 @@ public class GlobalExceptionHandler {
     }
 
     // UnauthorizedException을 처리
-    // 인증 실패로 발생하며, HTTP 상태 코드는 401
+    // 인증 코드 입력 실패로 발생하며, HTTP 상태 코드는 400
     @ExceptionHandler(UnauthorizedException.class)
     public ResponseEntity<ErrorResponse> handleUnauthorizedException(UnauthorizedException ex) {
         return buildErrorResponse(ex.getMessage(), HttpStatus.UNAUTHORIZED);
     }
 
     // VerificationException을 처리
-    // 사용자 인증 또는 검증 실패 시 발생하며, HTTP 상태 코드는 401
+    // 인증코드 입력 불일치 또는 검증 실패 시 발생하며, HTTP 상태 코드는 400
     @ExceptionHandler(VerificationException.class)
     public ResponseEntity<ErrorResponse> handleVerificationException(VerificationException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.UNAUTHORIZED);
+        return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 
     // NoSuchAlgorithmException을 처리
@@ -212,7 +212,6 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(customMessage, HttpStatus.PAYLOAD_TOO_LARGE);
     }
 
- 
 
     // 공통적으로 ErrorResponse를 생성하여 반환하는 메서드
     // 이 메서드는 예외 메시지와 HTTP 상태 코드를 받아 응답 객체를 생성 
