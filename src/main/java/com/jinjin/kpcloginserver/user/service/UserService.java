@@ -63,6 +63,9 @@ public class UserService {
                 filteredResults.put("username", results.get("username"));
                 filteredResults.put("email", results.get("email"));
                 filteredResults.put("role", results.get("role"));
+                filteredResults.put("postcode", results.get("postcode"));
+                filteredResults.put("addr1", results.get("addr1"));
+                filteredResults.put("addr2", results.get("role"));
                 return filteredResults;
             }
         } catch (BadRequestException | NotFoundException | PasswordMismatchException e) {
@@ -85,6 +88,9 @@ public class UserService {
                 filteredResults.put("username", results.get("username"));
                 filteredResults.put("email", results.get("email"));
                 filteredResults.put("role", results.get("role"));
+                filteredResults.put("postcode", results.get("postcode"));
+                filteredResults.put("addr1", results.get("addr1"));
+                filteredResults.put("addr2", results.get("role"));
                 return filteredResults;
             }
         } catch (BadRequestException | NotFoundException | PasswordMismatchException e) {

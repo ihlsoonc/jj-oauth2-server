@@ -77,7 +77,7 @@ public class GlobalExceptionHandler {
         // 사용자에게는 보안상의 이유로 상세 메시지를 제공하지 않음
         return customMessage;
     }
-
+    
     // 기타 예외 처리
     @ExceptionHandler(Exception.class)
     public String handleGeneralException(Exception ex) {

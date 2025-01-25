@@ -3,10 +3,10 @@
 # 웹 서버 포트 설정 (Quasar 개발 서버 등)
 # quasar build 후 spring boot와 같은 port를 사용하는 경우에는 주석처리한다.
 # Spring Security의 Cors설정에서 allowed Origin에서 사용
-# client:
-#  web-ports:
-#   - 9000
-#   - 3000
+client:
+ web-ports:
+  - 9000
+  - 3000
 
 
 # sql과 파라메터를 로깅하려면 yes 아니면 no
