@@ -3,7 +3,7 @@
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jinjin.kpcloginserver.mapper.UserMapper">
+<mapper namespace="com.jinjin.kpcausserver.mapper.UserMapper">
 
     <!-- 사용자 정보 조회 (ID 또는 전화번호 등) -->
     <select id="getUserByQuery" parameterType="hashmap" resultType="hashmap">
