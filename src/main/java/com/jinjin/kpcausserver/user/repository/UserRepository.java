@@ -11,6 +11,8 @@ public interface UserRepository extends JpaRepository<UserEntity, Integer> {
     
     UserEntity findBytelno(String telno);
 
+    UserEntity findByuserid(String userid);
+
     Boolean existsBytelno(String telno);
 
     Boolean existsByemail(String email);

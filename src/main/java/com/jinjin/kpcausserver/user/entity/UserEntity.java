@@ -1,6 +1,7 @@
 package com.jinjin.kpcausserver.user.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,11 +15,15 @@ import java.util.UUID;
 @Setter
 @Entity
 @Table(name = "user")
+
 public class UserEntity {
 
     @Id
     @Column(name = "id", unique = true, nullable = false, updatable = false)
     private String id; // UUID로 생성된 고유 식별자
+
+    @Column(name = "userid", nullable = false)
+    private String userid; // 사용자 이름
 
     @Column(name = "username", nullable = false)
     private String username; // 사용자 이름
@@ -33,7 +38,16 @@ public class UserEntity {
     private String telno; // 전화번호
 
     @Column(name = "role", nullable = false)
-    private String role; // 사용자 권한
+    private String role; // role
+
+    @Column(name = "postcode")
+    private String postcode; // 우편번호
+
+    @Column(name = "addr1")
+    private String addr1; // 주소1
+
+    @Column(name = "addr2")
+    private String addr2; // 주소2
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt; // 생성 시간
@@ -52,6 +66,7 @@ public class UserEntity {
     public String toString() {
         return "UserEntity{" +
                 "id='" + id + '\'' +
+                ", userid='" + userid + '\'' +
                 ", username='" + username + '\'' +
                 ", email='" + email + '\'' +
                 ", telno='" + telno + '\'' +
@@ -59,5 +74,6 @@ public class UserEntity {
                 ", createdAt=" + createdAt +
                 '}';
     }
+
 }
 

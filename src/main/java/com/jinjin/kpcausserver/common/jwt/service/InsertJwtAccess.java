@@ -9,9 +9,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.jinjin.kpcausserver.common.error.dto.ErrorResponse;
-import com.jinjin.kpcausserver.common.jwt.JwtProperties;
 import com.jinjin.kpcausserver.common.jwt.entity.AccessEntity;
 import com.jinjin.kpcausserver.common.jwt.repository.AccessRepository;
+import com.jinjin.kpcausserver.user.entity.UserEntity;
+import com.jinjin.kpcausserver.user.repository.UserRepository;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
@@ -24,6 +25,7 @@ public class InsertJwtAccess {
 
     private final JWTUtil jwtUtil;
     private final AccessRepository accessRepository;
+    private final UserRepository userRepository;
 
     public ResponseEntity<Map<String, Object>> checkRefreshExists(Map<String, Object> requestBody, HttpServletRequest request) {
     
@@ -58,16 +60,18 @@ public class InsertJwtAccess {
         }
 
         //이미 있는 정보가 있다면 삭제
-        String userid = (String) requestBody.get("userid"); // 사용자 id(uuid)
+        String userid = (String) requestBody.get("userid"); // 사용자 id
+
+        UserEntity userData = userRepository.findByuserid(userid);
         accessRepository.deleteByuserid(userid);
         
         //추출한 토큰 정보 기록
         Date accessExpirationDate = new Date(System.currentTimeMillis());   //필요한 경우 추가 처리
         Date refreshExpirationDate = new Date(System.currentTimeMillis());  //필요한 경우 추가 처리
-        String username = jwtUtil.getUsername(authToken);
         AccessEntity accessEntity = new AccessEntity();
         accessEntity.setUserid(userid);
-        accessEntity.setUsername(username);
+        accessEntity.setUser_uuid(userData.getId());
+        accessEntity.setUsername(userData.getUsername());
         accessEntity.setAccess(authToken);
         accessEntity.setAccess_expiration(accessExpirationDate);
         accessEntity.setRefresh(refreshToken);
@@ -76,6 +80,7 @@ public class InsertJwtAccess {
 
         Map<String, Object> response = new HashMap<>();
         response.put("message", "성공적으로 수행되었습니다.");
+        response.put("userUUID", userData.getId());
         return ResponseEntity.ok(response);
     }
 }

@@ -23,6 +23,8 @@ import lombok.Setter;
      private Long id; // ID
  
      private String userid; // 사용자 ID
+      
+     private String user_uuid; // 사용자 UUDID
  
      private String username; // 사용자 이름
  

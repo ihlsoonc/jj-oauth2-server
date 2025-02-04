@@ -12,10 +12,10 @@ public class UserRegistrationDto {
     private String password;
     private String username;
     private String email;
+    private String role;
+    private String telno;
     private String addr1;
     private String addr2;
     private String postcode;
-    private String role;
-    private String telno;
 
 }

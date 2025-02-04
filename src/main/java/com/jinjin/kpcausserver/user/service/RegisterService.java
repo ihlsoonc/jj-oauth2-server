@@ -1,3 +1,4 @@
+
 package com.jinjin.kpcausserver.user.service;
 
 import java.util.HashMap;
@@ -41,17 +42,15 @@ public class RegisterService {
     public Map<String, Object> registerProcess(UserRegistrationDto registerDTO) {
 
         // DTO에서 값 추출
-    
+        String userid = registerDTO.getUserid();
         String username = registerDTO.getUsername();
-    
         String password = registerDTO.getPassword();
-    
         String email = registerDTO.getEmail();
-    
         String telno = registerDTO.getTelno();
-    
         String role = registerDTO.getRole();
-    
+        String postcode = registerDTO.getPostcode();
+        String addr1 = registerDTO.getAddr1();
+        String addr2 = registerDTO.getAddr2();
         // 응답 객체 초기화
         Map<String, Object> response = new HashMap<>();
     
@@ -64,15 +63,14 @@ public class RegisterService {
         // UserEntity 객체 생성 및 값 설정
         UserEntity data = new UserEntity();
         data.setUsername(username);
-    
         data.setPassword(bCryptPasswordEncoder.encode(password));
-    
         data.setEmail(email);
-    
         data.setTelno(telno);
-    
         data.setRole(role);
-    
+        data.setUserid(userid);
+        data.setPostcode(postcode);
+        data.setAddr1(addr1);
+        data.setAddr2(addr2);
         // 저장 및 ID 확인
         String newId = userRepository.save(data).getId();
     
