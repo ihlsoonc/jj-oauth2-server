@@ -12,14 +12,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.jinjin.kpcausserver.common.jwt.entity.RefreshEntity;
-import com.jinjin.kpcausserver.common.jwt.repository.AccessRepository;
 import com.jinjin.kpcausserver.common.jwt.repository.RefreshRepository;
 
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 
@@ -57,29 +54,16 @@ import lombok.extern.slf4j.Slf4j;
       - 쿠키가 없거나 이름이 일치하지 않을 경우 `null`을 반환 */
 
 @Slf4j
-// @AllArgsConstructor
 @Component
 public class JWTUtil {
 
     private SecretKey secretKey;
     private RefreshRepository refreshRepository;
-    private AccessRepository accessRepository;
-    // @Value("${jwt.secret}")
-    // public void setSecretKey(String secret) {
-    //     SignatureAlgorithm algorithm = SignatureAlgorithm.HS256; // Jwts.SIG.HS256
-    //     String algorithmName = Keys.secretKeyFor(algorithm).getAlgorithm(); // "HmacSHA256"
-        
-    //     this.secretKey = new SecretKeySpec(
-    //         secret.getBytes(StandardCharsets.UTF_8),
-    //         algorithmName // Jwts.SIG.HS256.key().build().getAlgorithm()
-    //     );
-    // }
     public JWTUtil(
             @Value("${jwt.secret}") String secret,
-            RefreshRepository refreshRepository, AccessRepository accessRepository) {
+            RefreshRepository refreshRepository) {
         this.secretKey = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), Jwts.SIG.HS256.key().build().getAlgorithm());
         this.refreshRepository = refreshRepository;
-        this.accessRepository = accessRepository;
     }
 
     public String getCategory(String token) {

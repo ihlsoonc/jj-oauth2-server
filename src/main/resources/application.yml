@@ -12,6 +12,28 @@ client:
 # sql과 파라메터를 로깅하려면 yes 아니면 no
 sqlLogging: "yes"
 
+# SecurityCongig.java에서 permitAll,및 jwt filter exclude할 path정의
+security:
+  permit-all-paths:
+    - /login
+    - /register
+    - /api/user/get-telno-count
+    - /api/user/get-email-count
+    - /api/sendsms/send-auth-code
+    - /api/sendsms/verify-code
+    - /reissue-access-token
+    - /kpcaus
+    - /index.html
+    - /WEB-INF/**
+    - /WEB-INF/views/**
+    - /assets/**
+    - /css/**
+    - /icons/**
+    - /images/**
+    - /favicon.ico
+    - /error/**
+
+
 
 # JWT 관련 설정
 jwt:

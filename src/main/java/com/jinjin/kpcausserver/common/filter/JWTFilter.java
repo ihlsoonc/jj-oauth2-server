@@ -54,11 +54,11 @@ import com.jinjin.kpcausserver.user.dto.CustomUserDetails;
 import com.jinjin.kpcausserver.user.entity.UserEntity;
 import com.jinjin.kpcausserver.common.error.dto.ErrorResponse;
 import com.jinjin.kpcausserver.common.jwt.service.JWTUtil;
+import com.jinjin.kpcausserver.config.SecurityProperties;
 
 import io.jsonwebtoken.ExpiredJwtException;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -71,29 +71,14 @@ import java.util.Set;
 public class JWTFilter extends OncePerRequestFilter {
 
     private final JWTUtil jwtUtil;
-
-    // JWTFilter 제외 대상 URI Set
-    private static final Set<String> EXCLUDED_URIS = new HashSet<>(Arrays.asList(
-            "/login", "/register",
-            
-            // 사용자 등록시 전화번호, 이메일 중복 확인 및 인증을 위해 아래 포함
-            "/api/user/get-email-count", "/api/user/get-telno-count", 
-            "/api/sendsms/send-auth-code", "/api/sendsms/verify-code",
-
-            
-            //access token만료 후 재발급
-           "/reissue-access-token",
-         
-            //vue build후 수행하는 client url 및 asset등 경로
-            "/WEB-INF/views/",
-            "/kpcaus", "/index.html",
-            "/assets/", "/css/", "/icons/", "/images/", "/favicon.ico"
-    ));
+    private final SecurityProperties securityProperties;
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String requestURI = request.getRequestURI();
-        boolean excluded = EXCLUDED_URIS.stream().anyMatch(requestURI::startsWith);
+        // boolean excluded = EXCLUDED_URIS.stream().anyMatch(requestURI::startsWith);
+        Set<String> excludedUris = new HashSet<>(securityProperties.getPermitAllPaths()); // 필터 예외 URI 가져오기
+        boolean excluded = excludedUris.stream().anyMatch(requestURI::startsWith);
     
         if (excluded) {
             log.info("\n--------------------   Jwt filter is excluded for URL: {}", request.getRequestURL()+"\n");

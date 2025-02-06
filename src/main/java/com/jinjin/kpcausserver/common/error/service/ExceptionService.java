@@ -12,10 +12,8 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 public class ExceptionService {
 
-    // ======================= 시스템 오류 예외 처리 ===============================
-
-    /**
-     * 서버에서 발생하는 일반적인 오류를 처리하는 예외 클래스
+     /**
+     * 서버에서 발생하는 일반적인 오류
      */
     public static class ServerException extends RuntimeException {
         public ServerException(String message, Throwable cause) {
@@ -25,7 +23,7 @@ public class ExceptionService {
     }
 
     /**
-     * 데이터베이스 접근 중 발생하는 오류를 처리하는 예외 클래스
+     * 데이터베이스 접근 중 발생하는 오류
      */
     public static class DataAccessException extends RuntimeException {
         public DataAccessException(String message, Throwable cause) {
@@ -36,37 +34,7 @@ public class ExceptionService {
     }
 
     /**
-     * 서버 상태가 잘못된 경우 발생하는 오류를 처리하는 예외 클래스
-     */
-    public static class IllegalStateException extends RuntimeException {
-        public IllegalStateException(String message, Throwable cause) {
-            super(message != null && !message.isEmpty() ? message : "오류: 서버에서 오류가 발생하였습니다(Illegal State).");
-            log.error("\n\n+++++++ IllegalStateException: A system error occurred. " + message + " --- Cause : " + cause.getMessage(), cause);
-        }
-    }
-
-    /**
-     * 잘못된 인자가 전달될 경우 발생하는 오류를 처리하는 예외 클래스
-     */
-    public static class IllegalArgumentException extends RuntimeException {
-        public IllegalArgumentException(String message, Throwable cause) {
-            super(message != null && !message.isEmpty() ? message : "오류: 서버에서 오류가 발생하였습니다(Illegal Argument).");
-            log.error("\n\n+++++++ IllegalArgumentException: A system error occurred. " + message + " --- Cause : " + cause.getMessage(), cause);
-        }
-    }
-
-    /**
-     * 사용되지 않는 알고리즘 관련 오류를 처리하는 예외 클래스
-     */
-    public static class NoSuchAlgorithmException extends RuntimeException {
-        public NoSuchAlgorithmException(String message, Throwable cause) {
-            super(message != null && !message.isEmpty() ? message : "오류: 서버에서 알고리즘을 찾을 수 없습니다.");
-            log.error("\n\n\n\n+++++++ NoSuchAlgorithmException: No such algorithm found. " + message + " --- Cause : " + cause.getMessage(), cause);
-        }
-    }
-
-    /**
-     * 인코딩 과정 중 발생하는 오류를 처리하는 예외 클래스
+     * 인코딩 과정 중 발생하는 오류
      */
     public static class UnsupportedEncodingException extends RuntimeException {
         public UnsupportedEncodingException(String message, Throwable cause) {
@@ -76,7 +44,7 @@ public class ExceptionService {
     }
 
     /**
-     * 인증 코드 전송 과정에서 발생하는 오류를 처리하는 예외 클래스
+     * 인증 코드 전송 과정에서 발생하는 오류
      */
     public static class NurigoException extends RuntimeException {
         public NurigoException(String message, Throwable cause) {
@@ -86,7 +54,7 @@ public class ExceptionService {
     }
 
     /**
-     * 결제 처리 중 발생하는 오류를 처리하는 예외 클래스
+     * 결제 처리 중 발생하는 오류
      */
     public static class PgException extends RuntimeException {
         public PgException(String message, Throwable cause) {
@@ -96,7 +64,7 @@ public class ExceptionService {
     }
 
     /**
-     * 처리된 데이터 행이 없는 경우 발생하는 오류를 처리하는 예외 클래스
+     * 처리된 데이터 행이 없는 경우 발생하는 오류
      */
     public static class ZeroAffectedRowException extends RuntimeException {
         public ZeroAffectedRowException(String message) {
@@ -105,10 +73,29 @@ public class ExceptionService {
         }
     }
 
+    /**
+     * Jwt access처리 중 오류
+     */
+    public static class JwtAccessException extends RuntimeException {
+        public JwtAccessException(String message) {
+            super(message != null && !message.isEmpty() ? message : "Jwt access처리 중 오류가 발생하였습니다.");
+            log.error("\n\n+++++++ JwtAccessException: An error occurred during jwt access processing.", message);
+        }
+    }
+
+    /**
+     * access token등이 유효하지 않은 경우
+     */
+    public static class CustomUnauthorizedException extends RuntimeException {
+        public CustomUnauthorizedException(String message) {
+            super(message != null && !message.isEmpty() ? message : "토큰이 유효하지 않습니다.");
+            log.error("\n\n+++++++ CustomUnauthorizedException: An error occurred during jwt processing.", message);
+        }
+    }
     // ======================= 사용자 오류 예외 처리 ===============================
 
     /**
-     * 데이터 중복으로 인해 발생하는 오류를 처리하는 예외 클래스
+     * 데이터 중복으로 인해 발생하는 오류
      */
     public static class CustomDuplicateKeyException extends RuntimeException {
         public CustomDuplicateKeyException(String message) {
@@ -118,7 +105,7 @@ public class ExceptionService {
     }
 
     /**
-     * 권한이 없는 경우 발생하는 오류를 처리하는 예외 클래스
+     * 권한이 없는 경우 발생하는 오류
      */
     public static class UnauthorizedException extends RuntimeException {
         public UnauthorizedException(String message) {
@@ -128,7 +115,7 @@ public class ExceptionService {
     }
 
     /**
-     * 인증 실패로 인해 발생하는 오류를 처리하는 예외 클래스
+     * 인증 실패로 인해 발생하는 오류(패스워드 불일치 증, 전화번호 인증 코드 등)
      */
     public static class VerificationException extends RuntimeException {
         public VerificationException(String message) {
@@ -138,7 +125,7 @@ public class ExceptionService {
     }
 
     /**
-     * 요청된 데이터를 찾을 수 없는 경우 발생하는 오류를 처리하는 예외 클래스
+     * 요청된 데이터를 찾을 수 없는 경우 발생하는 오류
      */
     public static class NotFoundException extends RuntimeException {
         public NotFoundException(String message) {
@@ -148,7 +135,7 @@ public class ExceptionService {
     }
 
     /**
-     * 데이터가 없는 경우 발생하는 오류를 처리하는 예외 클래스
+     * 데이터가 없는 경우 발생하는 오류
      */
     public static class NoDataException extends RuntimeException {
         public NoDataException(String message) {
@@ -158,7 +145,7 @@ public class ExceptionService {
     }
 
     /**
-     * 잘못된 요청 파라미터로 인해 발생하는 오류를 처리하는 예외 클래스
+     * 잘못된 요청 파라미터로 인해 발생하는 오류
      */
     public static class BadRequestException extends RuntimeException {
         public BadRequestException(String message) {
@@ -167,23 +154,4 @@ public class ExceptionService {
         }
     }
 
-    /**
-     * 중복된 데이터로 인해 발생하는 오류를 처리하는 예외 클래스
-     */
-    public static class ConflictException extends RuntimeException {
-        public ConflictException(String message) {
-            super(message != null && !message.isEmpty() ? message : "중복된 정보가 존재합니다.");
-            log.info("\n\n+++++++ ConflictException: Conflicting information exists. Message: " + (message != null ? message : ""));
-        }
-    }
-
-    /**
-     * 비밀번호 불일치로 인해 발생하는 오류를 처리하는 예외 클래스
-     */
-    public static class PasswordMismatchException extends RuntimeException {
-        public PasswordMismatchException(String message) {
-            super(message != null && !message.isEmpty() ? message : "비밀번호가 일치하지 않습니다.");
-            log.info("\n\n+++++++ PasswordMismatchException: Password does not match. Message: " + (message != null ? message : ""));
-        }
-    }
 }

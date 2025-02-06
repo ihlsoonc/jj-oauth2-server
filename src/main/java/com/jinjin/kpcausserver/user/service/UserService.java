@@ -68,7 +68,7 @@ public class UserService {
                 filteredResults.put("addr2", results.get("addr2"));
                 return filteredResults;
             }
-        } catch (BadRequestException | NotFoundException | PasswordMismatchException e) {
+        } catch (BadRequestException | NotFoundException | VerificationException e) {
             throw e;
         } catch (Exception e) {
             throw new ServerException(null,e);
@@ -93,7 +93,7 @@ public class UserService {
                 filteredResults.put("addr2", results.get("role"));
                 return filteredResults;
             }
-        } catch (BadRequestException | NotFoundException | PasswordMismatchException e) {
+        } catch (BadRequestException | NotFoundException | VerificationException e) {
             throw e;
         } catch (Exception e) {
             throw new ServerException(null,e);

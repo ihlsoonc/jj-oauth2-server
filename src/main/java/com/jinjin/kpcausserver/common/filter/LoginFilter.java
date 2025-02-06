@@ -142,7 +142,7 @@ public class LoginFilter extends UsernamePasswordAuthenticationFilter {
         if (currentRefresh != null) {
             refreshRepository.deleteByrefresh(currentRefresh);
         } else {
-            log.warn("\n------   LoginFiler No Refresh Token found in cookies.");
+            log.warn("\n------   LoginFilter error : No Refresh Token found in cookies.");
         }
         jwtUtil.addRefreshEntity(username, refreshToken, jwtProperties.getRefreshTokenExpiration());
 

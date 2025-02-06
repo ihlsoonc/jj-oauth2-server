@@ -16,7 +16,7 @@ import java.util.Map;
         1) `UserMapper`를 사용하여 사용자 정보를 DB에서 조회
         2) 조회된 비밀번호(암호화된 값)와 입력된 비밀번호(평문)를 비교
         3) 비밀번호가 일치하면 사용자 정보를 반환
-        4) 비밀번호 불일치 시 `PasswordMismatchException` 발생
+        4) 비밀번호 불일치 시 `VerificationException` 발생
         5) 사용자를 찾지 못하면 `NotFoundException` 발생 */
 
 @Service
@@ -43,9 +43,9 @@ public class PaswordVerification {
             if (passwordEncoder.matches(inputpassword, encodedPassword)) {
                 return results;  
             } else {
-                throw new PasswordMismatchException(null);  
+                throw new VerificationException("비밀번호가 일치하지 않습니다.");  
             }
-        } catch (BadRequestException | NotFoundException | PasswordMismatchException e) {
+        } catch (BadRequestException | NotFoundException | VerificationException e) {
             throw e;
         } catch (Exception e) {
             throw new DataAccessException(null,e);

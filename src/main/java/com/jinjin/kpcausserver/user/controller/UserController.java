@@ -1,8 +1,8 @@
 package com.jinjin.kpcausserver.user.controller;
 import com.jinjin.kpcausserver.user.service.UserService;
 
+import lombok.AllArgsConstructor;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
@@ -10,9 +10,9 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/user")
+@AllArgsConstructor
 public class UserController {
-@Autowired
-    private UserService userService;
+    private final UserService userService;
 
     // 사용자 정보 조회 (query로 조회 : query값과 queryType(telno, userid, email)을 파라메터로 함)
     @PostMapping("/getinfo-byquery")

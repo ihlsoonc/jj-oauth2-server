@@ -38,6 +38,7 @@ import javax.sql.DataSource;
 
 @Configuration
 @MapperScan("com.jinjin.kpcausserver.mapper")  // Mapper 인터페이스 경로
+@MapperScan("com.jinjin.kpcausserver.common.jwt.mapper")  // Mapper 인터페이스 경로
 public class MyBatisConfig {
 
   @Bean
