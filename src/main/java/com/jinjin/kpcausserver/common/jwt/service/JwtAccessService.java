@@ -2,6 +2,7 @@ package com.jinjin.kpcausserver.common.jwt.service;
 
 import com.jinjin.kpcausserver.common.error.service.ExceptionService.ServerException;
 import com.jinjin.kpcausserver.common.jwt.mapper.AccessMapper;
+import com.jinjin.kpcausserver.common.jwt.repository.RefreshRepository;
 import com.jinjin.kpcausserver.common.error.service.ExceptionService.CustomUnauthorizedException;
 import com.jinjin.kpcausserver.common.error.service.ExceptionService.JwtAccessException;
 import com.jinjin.kpcausserver.user.entity.UserEntity;
@@ -25,6 +26,7 @@ public class JwtAccessService {
     private final JWTUtil jwtUtil;
     private final AccessMapper accessMapper;
     private final UserRepository userRepository;
+    private final RefreshRepository refreshRepository;
 
     public Map<String, Object> insertJwtAccess(Map<String, Object> requestBody, HttpServletRequest request) {
         try {
@@ -79,6 +81,7 @@ public class JwtAccessService {
                 String authToken = (String) tokenInfo.get("access");
                 String roleFromToken =jwtUtil.getRole(authToken);
                 response.put("access", tokenInfo.get("access"));
+                response.put("refresh", tokenInfo.get("refresh"));
                 response.put("username", tokenInfo.get("username"));
                 response.put("userid", tokenInfo.get("userid"));
                 response.put("role", roleFromToken);
@@ -100,9 +103,12 @@ public class JwtAccessService {
         if ( refreshToken == null) {        //jwtFilter를 거치므로 null만 check
             throw new CustomUnauthorizedException("No refresh. in header in checkJwtValid.");
         }
-
-        Map<String, Object> response = new HashMap<>();
-        response.put("message", "User is loggedin.");
-        return response;
+        if (refreshRepository.existsByrefresh(refreshToken))    {
+            Map<String, Object> response = new HashMap<>();
+            response.put("message", "User is loggedin.");
+            return response;
+        } else {
+            throw new CustomUnauthorizedException("No refresh. in DB.");
+        }
     }
 }

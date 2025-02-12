@@ -160,7 +160,7 @@ public class LoginFilter extends UsernamePasswordAuthenticationFilter {
         responseMap.put("username", username); // 사용자 이름
         responseMap.put("role", role);        // 권한
         responseMap.put("telno", customUserDetails.getTelno()); // 전화번호
-        // responseMap.put("refreshToken", refreshToken); // refreshToken
+        responseMap.put("refreshToken", refreshToken); // refreshToken
 
         // ObjectMapper로 Map을 JSON 문자열로 변환 후 응답에 작성
         ObjectMapper objectMapper = new ObjectMapper();
