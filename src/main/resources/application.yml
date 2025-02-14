@@ -38,7 +38,7 @@ security:
 # JWT 관련 설정
 jwt:
   secret: "1@Ml9demE7lEwK#zc3v5X!d29yM6s8@j#DYSycrhk0fYm1HdU!TyGv14SSIpdf"    # JWT 토큰 서명에 사용할 비밀 키
-  accessTokenExpiration: 100000000                          # 1시간 설정, Access Token의 유효 기간 (밀리초 기준, 2시간 7200000)
+  accessTokenExpiration: 300000                          # 1시간 설정, Access Token의 유효 기간 (밀리초 기준, 2시간 7200000)
   refreshTokenExpiration: 864000000                        # 1일 설정, Refresh Token의 유효 기간 (밀리초 기준, 10일 864000000)
   cookieMaxAge: 864000                                     # 1일 설정, Refresh Token을 담은 쿠키의 유효 기간 (초 기준, 10일 864000)
   reissusRefresh : 'yes'                                   # yes인 경우에는 access token을 재발급할 때 refresh token도 재발급한다.
