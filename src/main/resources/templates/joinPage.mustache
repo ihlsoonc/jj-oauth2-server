@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>사용자 등록 Page</title>
+    <style>
+        /* 페이지 전체 스타일: 수평 중앙 정렬, 상단 50px 패딩 추가 */
+        body {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 50px;
+        margin: 0;
+        background-color: #f4f4f4;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        }
+        /* 폼을 감싸는 컨테이너 */
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: left; /* 텍스트 왼쪽 정렬 */
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* 입력 필드 스타일 */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px; /* 간격 추가 */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        /* 버튼 스타일 */
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>사용자 등록</h1>
+        <hr>
+        <form action="/join" method="post" name="joinForm">
+            <input type="text" name="username" placeholder="Username"/><br>
+            <input type="password" name="password" placeholder="Password"/><br>
+            <input type="text" name="email" placeholder="Nickname"/><br>
+            <input type="text" name="mobile" placeholder="Phone"/><br>
+            <input type="submit" value="정보제출"/>
+        </form>
+    </div>
+
+</body>
+</html>

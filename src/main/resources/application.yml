@@ -5,9 +5,8 @@
 # Spring Security의 Cors설정에서 allowed Origin에서 사용
 client:
  web-ports:
-  - 9000
+  - 9005
   - 3000
-
 
 # sql과 파라메터를 로깅하려면 yes 아니면 no
 sqlLogging: "yes"
@@ -15,18 +14,10 @@ sqlLogging: "yes"
 # SecurityCongig.java에서 permitAll,및 jwt filter exclude할 path정의
 security:
   permit-all-paths:
+    # - /oauth2/authorize"
     - /login
+    - /join
     - /register
-    - /api/user/get-telno-count
-    - /api/user/get-email-count
-    - /api/sendsms/send-auth-code
-    - /api/sendsms/verify-code
-    - /reissue-access-token
-    - /kpcaus
-    - /index.html
-    - /WEB-INF/**
-    - /WEB-INF/views/**
-    - /assets/**
     - /css/**
     - /icons/**
     - /images/**
@@ -41,7 +32,6 @@ jwt:
   accessTokenExpiration: 300000                          # 1시간 설정, Access Token의 유효 기간 (밀리초 기준, 2시간 7200000)
   refreshTokenExpiration: 864000000                        # 1일 설정, Refresh Token의 유효 기간 (밀리초 기준, 10일 864000000)
   cookieMaxAge: 864000                                     # 1일 설정, Refresh Token을 담은 쿠키의 유효 기간 (초 기준, 10일 864000)
-  reissusRefresh : 'yes'                                   # yes인 경우에는 access token을 재발급할 때 refresh token도 재발급한다.
 
 
 # CoolSMS API 설정
