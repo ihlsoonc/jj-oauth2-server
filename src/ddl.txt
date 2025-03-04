@@ -1,0 +1,143 @@
+-- jjoauth.oauth2_authorization definition
+
+CREATE TABLE jjoauth.oauth2_authorization (
+  `id` varchar(255) NOT NULL,
+  `registered_client_id` varchar(255) NOT NULL,
+  `principal_name` varchar(255) NOT NULL,
+  `authorization_grant_type` varchar(255) NOT NULL,
+  `authorized_scopes` text DEFAULT NULL,
+  `attributes` text DEFAULT NULL,
+  `state` varchar(500) DEFAULT NULL,
+  `authorization_code_value` text DEFAULT NULL,
+  `authorization_code_issued_at` timestamp NULL DEFAULT NULL,
+  `authorization_code_expires_at` timestamp NULL DEFAULT NULL,
+  `authorization_code_metadata` text DEFAULT NULL,
+  `access_token_value` text DEFAULT NULL,
+  `access_token_issued_at` timestamp NULL DEFAULT NULL,
+  `access_token_expires_at` timestamp NULL DEFAULT NULL,
+  `access_token_metadata` varchar(2000) DEFAULT NULL,
+  `access_token_type` varchar(255) DEFAULT NULL,
+  `access_token_scopes` varchar(1000) DEFAULT NULL,
+  `refresh_token_value` text DEFAULT NULL,
+  `refresh_token_issued_at` timestamp NULL DEFAULT NULL,
+  `refresh_token_expires_at` timestamp NULL DEFAULT NULL,
+  `refresh_token_metadata` varchar(2000) DEFAULT NULL,
+  `oidc_id_token_value` text DEFAULT NULL,
+  `oidc_id_token_issued_at` timestamp NULL DEFAULT NULL,
+  `oidc_id_token_expires_at` timestamp NULL DEFAULT NULL,
+  `oidc_id_token_metadata` varchar(2000) DEFAULT NULL,
+  `oidc_id_token_claims` varchar(2000) DEFAULT NULL,
+  `user_code_value` text DEFAULT NULL,
+  `user_code_issued_at` timestamp NULL DEFAULT NULL,
+  `user_code_expires_at` timestamp NULL DEFAULT NULL,
+  `user_code_metadata` varchar(2000) DEFAULT NULL,
+  `device_code_value` text DEFAULT NULL,
+  `device_code_issued_at` timestamp NULL DEFAULT NULL,
+  `device_code_expires_at` timestamp NULL DEFAULT NULL,
+  `device_code_metadata` varchar(2000) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+
+-- jjoauth.oauth2_consent definition
+
+CREATE TABLE jjoauth.oauth2_consent (
+  `registered_client_id` varchar(255) NOT NULL,
+  `principal_name` varchar(255) NOT NULL,
+  `authorities` varchar(1000) DEFAULT NULL,
+  PRIMARY KEY (`registered_client_id`,`principal_name`)
+) ENGINE=InnoDB DEF
+
+
+-- jjoauth.oauth2_register definition
+
+CREATE TABLE jjoauth.oauth2_register (
+  `id` varchar(255) NOT NULL,
+  `client_id` varchar(255) NOT NULL,
+  `client_id_issued_at` timestamp NULL DEFAULT NULL,
+  `client_secret` varchar(255) DEFAULT NULL,
+  `client_secret_expires_at` timestamp NULL DEFAULT NULL,
+  `client_name` varchar(255) NOT NULL,
+  `client_authentication_methods` varchar(1000) DEFAULT NULL,
+  `authorization_grant_types` varchar(1000) DEFAULT NULL,
+  `redirect_uris` varchar(1000) DEFAULT NULL,
+  `post_logout_redirect_uris` varchar(1000) DEFAULT NULL,
+  `scopes` varchar(1000) DEFAULT NULL,
+  `client_settings` varchar(2000) DEFAULT NULL,
+  `token_settings` varchar(2000) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- jjoauth.refresh definition
+
+CREATE TABLE jjoauth.refresh (
+  `username` varchar(45) NOT NULL,
+  `refresh` varchar(255) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `expiration` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=141 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+-- jjoauth.`user` definition
+
+CREATE TABLE jjoauth.user`(
+  `userid` varchar(30) DEFAULT NULL,
+  `password` varchar(100) NOT NULL,
+  `username` varchar(30) NOT NULL,
+  `email` varchar(45) DEFAULT NULL,
+  `mobile` varchar(20) NOT NULL,
+  `postcode` varchar(5) DEFAULT NULL,
+  `addr1` varchar(45) DEFAULT NULL,
+  `addr2` varchar(45) DEFAULT NULL,
+  `createdat` datetime DEFAULT NULL,
+  `usertype` varchar(1) DEFAULT 'u',
+  `id` varchar(36) NOT NULL,
+  `role` varchar(10) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `telno_UNIQUE` (`mobile`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+-- jjoauthclient.oauth2_authorized_client definition
+
+CREATE TABLE jjoauthclient.oauth2_authorized_client (
+  `client_registration_id` varchar(100) NOT NULL,
+  `principal_name` varchar(500) NOT NULL,
+  `access_token_type` varchar(100) NOT NULL,
+  `access_token_value` blob NOT NULL,
+  `access_token_issued_at` timestamp NOT NULL,
+  `access_token_expires_at` timestamp NOT NULL,
+  `access_token_scopes` varchar(1000) DEFAULT NULL,
+  `refresh_token_value` blob DEFAULT NULL,
+  `refresh_token_issued_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`client_registration_id`,`principal_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+-- jjoauthclient.refresh definition
+
+CREATE TABLE jjoauthclient.refresh (
+  `username` varchar(45) NOT NULL,
+  `refresh` varchar(255) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `expiration` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=361 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- jjoauthclient.user_entity definition
+
+CREATE TABLE jjoauthclient.user_entity (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `username` varchar(255) DEFAULT NULL,
+  `password` varchar(255) DEFAULT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `role` varchar(255) DEFAULT NULL,
+  `userid` varchar(100) DEFAULT NULL,
+  `createdat` datetime DEFAULT NULL,
+  `updatedat` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=47 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
