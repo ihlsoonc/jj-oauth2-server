@@ -68,16 +68,6 @@ CREATE TABLE `oauth2_register` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- jjoauth.refresh definition
-
-CREATE TABLE jjoauth.refresh (
-  `username` varchar(45) NOT NULL,
-  `refresh` varchar(255) NOT NULL,
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `expiration` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=141 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
 
 -- jjoauth.`user` definition
 
