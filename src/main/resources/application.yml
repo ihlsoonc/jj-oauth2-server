@@ -5,8 +5,8 @@
 # Spring Security의 Cors설정에서 allowed Origin에서 사용
 client:
  web-ports:
-  - 9005
-  - 3000
+  # - 9005
+  # - 3000
 
 # sql과 파라메터를 로깅하려면 yes 아니면 no
 sqlLogging: "yes"

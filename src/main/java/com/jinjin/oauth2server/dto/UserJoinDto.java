@@ -10,9 +10,9 @@ public class UserJoinDto {
 
     private String userid;
     private String password;
-    private String username;
+    private String name;
     private String email;
-    private String role;
+    private String roles;
     private String mobile;
     private String addr1;
     private String addr2;

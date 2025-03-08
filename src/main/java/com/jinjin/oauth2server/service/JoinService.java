@@ -19,7 +19,7 @@ import lombok.AllArgsConstructor;
       - `UserRepository`와 `BCryptPasswordEncoder`를 초기화
       - 사용자 데이터 저장 및 비밀번호 암호화를 위한 의존성 주입 */
       
-/* 2. registerProcess(UserRegistrationDto registerDTO):
+/* 2. registerProcess(UserRegistrationDto joinDTO):
       - 사용자 등록 프로세스를 처리하는 메서드
       - 주요 기능:
         1) DTO에서 사용자 입력 데이터(username, password, email, mobile, role) 추출
@@ -39,37 +39,41 @@ public class JoinService {
     private UserRepository userRepository;
     private BCryptPasswordEncoder bCryptPasswordEncoder;
 
-    public Map<String, Object> joinProcess(UserJoinDto registerDTO) {
+    public Map<String, Object> joinProcess(UserJoinDto joinDTO) {
 
         // DTO에서 값 추출
-        String userid = registerDTO.getUserid();
-        String username = registerDTO.getUsername();
-        String password = registerDTO.getPassword();
-        String email = registerDTO.getEmail();
-        String mobile = registerDTO.getMobile();
-        String role = registerDTO.getRole();
-        String postcode = registerDTO.getPostcode();
-        String addr1 = registerDTO.getAddr1();
-        String addr2 = registerDTO.getAddr2();
+        String userid = joinDTO.getMobile();
+        String name = joinDTO.getName();
+        String password = joinDTO.getPassword();
+        String email = joinDTO.getEmail();
+        String mobile = joinDTO.getMobile();
+        String roles = joinDTO.getRoles();
+        String postcode = joinDTO.getPostcode();
+        String addr1 = joinDTO.getAddr1();
+        String addr2 = joinDTO.getAddr2();
         // 응답 객체 초기화
         Map<String, Object> response = new HashMap<>();
     
         // 중복 사용자 확인
         Boolean isExist = userRepository.existsBymobile(mobile);
         if (isExist) {
-            throw new CustomDuplicateKeyException("중복된 사용자가 있습니다.");
+            throw new CustomDuplicateKeyException("전화번호가 중복된 사용자가 있습니다.");
         }
     
         // UserEntity 객체 생성 및 값 설정
         UserEntity data = new UserEntity();
-        data.setUsername(username);
+        data.setName(name);
         data.setPassword(bCryptPasswordEncoder.encode(password));
         data.setEmail(email);
         data.setMobile(mobile);
-        // data.setRole(role);
-        data.setRole("admin");
-        // data.setUserid(userid);
-        data.setUserid(mobile);
+        if (roles != null) {
+            roles = roles.toUpperCase();      // 대문자로 변환
+        } else {
+            roles ="USER";                    // 기본 role은 user
+        }
+        data.setRoles(roles);
+        
+        data.setUserid(userid);
         data.setPostcode(postcode);
         data.setAddr1(addr1);
         data.setAddr2(addr2);

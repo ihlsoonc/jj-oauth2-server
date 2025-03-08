@@ -51,7 +51,7 @@ CREATE TABLE jjoauth.oauth2_consent (
 
 -- jjoauth.oauth2_register definition
 
-CREATE TABLE jjoauth.oauth2_register (
+CREATE TABLE `oauth2_register` (
   `id` varchar(255) NOT NULL,
   `client_id` varchar(255) NOT NULL,
   `client_id_issued_at` timestamp NULL DEFAULT NULL,
@@ -81,10 +81,13 @@ CREATE TABLE jjoauth.refresh (
 
 -- jjoauth.`user` definition
 
-CREATE TABLE jjoauth.user`(
+CREATE TABLE `user` (
   `userid` varchar(30) DEFAULT NULL,
   `password` varchar(100) NOT NULL,
-  `username` varchar(30) NOT NULL,
+  `username` varchar(36) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `family_name` varchar(50) DEFAULT NULL,
+  `given_name` varchar(50) DEFAULT NULL,
   `email` varchar(45) DEFAULT NULL,
   `mobile` varchar(20) NOT NULL,
   `postcode` varchar(5) DEFAULT NULL,
@@ -93,16 +96,14 @@ CREATE TABLE jjoauth.user`(
   `createdat` datetime DEFAULT NULL,
   `usertype` varchar(1) DEFAULT 'u',
   `id` varchar(36) NOT NULL,
-  `role` varchar(10) DEFAULT NULL,
+  `roles` varchar(30) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `telno_UNIQUE` (`mobile`)
+  UNIQUE KEY `mobile_UNIQUE` (`mobile`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- kpc.oauth2_authorized_client definition
 
-
--- jjoauthclient.oauth2_authorized_client definition
-
-CREATE TABLE jjoauthclient.oauth2_authorized_client (
+CREATE TABLE `oauth2_authorized_client` (
   `client_registration_id` varchar(100) NOT NULL,
   `principal_name` varchar(500) NOT NULL,
   `access_token_type` varchar(100) NOT NULL,
@@ -116,21 +117,9 @@ CREATE TABLE jjoauthclient.oauth2_authorized_client (
   PRIMARY KEY (`client_registration_id`,`principal_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- kpc.oauth2_user_entity definition
 
-
--- jjoauthclient.refresh definition
-
-CREATE TABLE jjoauthclient.refresh (
-  `username` varchar(45) NOT NULL,
-  `refresh` varchar(255) NOT NULL,
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `expiration` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=361 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- jjoauthclient.user_entity definition
-
-CREATE TABLE jjoauthclient.user_entity (
+CREATE TABLE `oauth2_user_entity` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `username` varchar(255) DEFAULT NULL,
   `password` varchar(255) DEFAULT NULL,
@@ -140,4 +129,15 @@ CREATE TABLE jjoauthclient.user_entity (
   `createdat` datetime DEFAULT NULL,
   `updatedat` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=47 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=50 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+
+-- kpc.refresh definition
+
+CREATE TABLE `refresh` (
+  `username` varchar(45) NOT NULL,
+  `refresh` varchar(255) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `expiration` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=265 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

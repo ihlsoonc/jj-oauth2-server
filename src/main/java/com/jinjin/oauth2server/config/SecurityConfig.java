@@ -98,7 +98,7 @@ public class SecurityConfig {
         return http.build();
     }
     
-        // 아래 사용시 No static resource oauth2/v1/authorize. 발생
+    // 아래 사용시 No static resource oauth2/v1/authorize. 발생
     // @Bean
     // @Order(1)
     // public SecurityFilterChain authorizationServer(HttpSecurity http) throws Exception {
@@ -248,7 +248,7 @@ public class SecurityConfig {
     public AuthorizationServerSettings authorizationServerSettings() {
         String serverPortStr = environment.getProperty("server.port", "8080"); // 기본값 8080
         String issuerUrl = "http://localhost:" + serverPortStr;
-        log.info("✅ Issuer URL 설정: {}", issuerUrl); // ✅ Issuer URL 확인 로그
+        log.info("✅ Issuer URL 설정: {}", issuerUrl);
 
         return AuthorizationServerSettings.builder()
                 .issuer(issuerUrl)

@@ -38,7 +38,7 @@ public class GlobalExceptionHandler {
 
         // 에러 메시지 로깅
         // log.error("\n\n+++++++ 정의되지 않은 에러 발생: {} {}\n\n", ex.getMessage(),ex);
-        log.error("\n\n+++++++ 정의되지 않은 에러 발생: {} {}\n\n", ex.getMessage());
+        log.error("\n\n❌+++++++ 정의되지 않은 에러 발생: {} {}\n\n", ex.getMessage());
         return customMessage;
 
     }
