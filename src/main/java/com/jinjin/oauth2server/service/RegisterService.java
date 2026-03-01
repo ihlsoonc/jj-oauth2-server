@@ -6,9 +6,9 @@ import java.util.UUID;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.jinjin.oauth2server.dto.RegisterDTO;
-import com.jinjin.oauth2server.entity.RegisterEntity;
-import com.jinjin.oauth2server.repository.RegisterRepository;
+import com.jinjin.oauth2server.dto.Oauht2ClientRegisterDTO;
+import com.jinjin.oauth2server.oauth2.entity.RegisterEntity;
+import com.jinjin.oauth2server.oauth2.repository.RegisterRepository;
 
 @Service
 public class RegisterService {
@@ -21,7 +21,7 @@ public class RegisterService {
         this.bCryptPasswordEncoder = bCryptPasswordEncoder;
     }
 
-    public RegisterEntity register(RegisterDTO dto) {
+    public RegisterEntity register(Oauht2ClientRegisterDTO dto) {
 
         RegisterEntity entity = new RegisterEntity();
 

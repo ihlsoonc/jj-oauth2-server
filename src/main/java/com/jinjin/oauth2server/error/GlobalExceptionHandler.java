@@ -1,173 +1,104 @@
-// 전역 예외 처리를 담당하는 클래스
-// 이 클래스는 service에서 발생한 예외(ExceptionService.java)를 처리하고,
-// 적절한 HTTP 상태 코드 및 에러 메시지를 클라이언트에게 반환
-/* ErrorResponse는 아래와 같은 형태로 반환됨
-    {
-        "statusCode": 404,
-        "status": "Not Found",
-        "message": "요청한 리소스를 찾을 수 없습니다."
-    }
-*/
-
 package com.jinjin.oauth2server.error;
 
-import java.io.UnsupportedEncodingException;
+import com.jinjin.oauth2server.error.dto.ErrorResponse;
+import com.jinjin.oauth2server.error.service.AppException;
+import com.jinjin.oauth2server.error.service.ErrorCode;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
-import org.springframework.web.multipart.MultipartException;
-
-import com.jinjin.oauth2server.error.dto.ErrorResponse;
-import com.jinjin.oauth2server.error.service.ExceptionService.*;
-
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    /**
+     * ✅ 0) 정적 리소스 없음 (ex: /.well-known/appspecific/...)
+     * - 기존에는 handleAll로 들어가서 500으로 찍혔음 → 404로 내려주기
+     */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoResourceFound(NoResourceFoundException ex, HttpServletRequest request) {
 
-    // 정의되지 않은 예외 처리
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        // ✅ 404는 서버 오류가 아니므로 ERROR로 찍지 않음
+        log.debug("🟨 NoResourceFound status={} path={} msg={}",
+                status.value(), request.getRequestURI(), ex.getMessage());
+
+        return build(status, status.getReasonPhrase(), "Not Found", request.getRequestURI());
+    }
+
+    /**
+     * ✅ 0-2) 매핑된 컨트롤러/핸들러 없음 (선택)
+     * - 필요하면 404로 내려주기
+     */
+    @ExceptionHandler(NoHandlerFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoHandlerFound(NoHandlerFoundException ex, HttpServletRequest request) {
+
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        log.debug("🟨 NoHandlerFound status={} path={} msg={}",
+                status.value(), request.getRequestURI(), ex.getMessage());
+
+        return build(status, status.getReasonPhrase(), "Not Found", request.getRequestURI());
+    }
+
+    /**
+     * ✅ 1) 애플리케이션 표준 예외
+     */
+    @ExceptionHandler(AppException.class)
+    public ResponseEntity<ErrorResponse> handleAppException(AppException ex, HttpServletRequest request) {
+
+        ErrorCode code = ex.getCode();
+        HttpStatus status = code.status();
+
+        logByStatus(status, "AppException", request.getRequestURI(), ex, code);
+
+        String message = safeMessage(ex.getMessage(), code.defaultMessage());
+        return build(status, status.getReasonPhrase(), message, request.getRequestURI());
+    }
+
+    /**
+     * ✅ 2) 예상 못한 예외 (진짜 500만 여기로)
+     */
     @ExceptionHandler(Exception.class)
-    public String handleGeneralException(Exception ex) {
-        // 사용자 정의 메시지 생성
-        String customMessage = "오류 발생: " + ex.getMessage();
+    public ResponseEntity<ErrorResponse> handleAll(Exception ex, HttpServletRequest request) {
 
-        // 에러 메시지 로깅
-        // log.error("\n\n+++++++ 정의되지 않은 에러 발생: {} {}\n\n", ex.getMessage(),ex);
-        log.error("\n\n❌+++++++ 정의되지 않은 에러 발생: {} {}\n\n", ex.getMessage());
-        return customMessage;
+        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
 
+        log.error("💥 UnhandledException status={} path={} msg={}",
+                status.value(), request.getRequestURI(), ex.getMessage(), ex);
+
+        return build(status, status.getReasonPhrase(), "서버 내부 오류가 발생했습니다.", request.getRequestURI());
     }
 
-    // MultipartException 처리
-    //업로드 파일 크기가 application.properties에 정의한 최대 size초과시 발생
-    @ExceptionHandler(MultipartException.class)
-    public ResponseEntity<ErrorResponse> handleMultipartException(MultipartException ex) {
-        // 사용자에게 에러 메시지 반환
-        String customMessage = "\"파일 업로드 요청이 유효하지 않습니다. 'multipart/form-data' 형식으로 요청을 보내주세요.\"";
-        return buildErrorResponse(customMessage, HttpStatus.BAD_REQUEST);
+    // =========================
+    // 공통 유틸
+    // =========================
+
+    private ResponseEntity<ErrorResponse> build(HttpStatus status, String error, String message, String path) {
+        return ResponseEntity.status(status)
+                .body(ErrorResponse.of(status.value(), error, message, path));
     }
 
-    // ServerException을 처리
-    // 서버에서 발생한 내부 에러를 나타내며 HTTP 상태 코드는 500
-    @ExceptionHandler(ServerException.class)
-    public ResponseEntity<ErrorResponse> handleServerException(ServerException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+    private void logByStatus(HttpStatus status, String type, String path, Exception ex, ErrorCode code) {
+        if (status.is5xxServerError()) {
+            log.error("❌ {} status={} code={} path={} msg={}",
+                    type, status.value(), code.name(), path, ex.getMessage(), ex);
+        } else {
+            log.warn("⚠️ {} status={} code={} path={} msg={}",
+                    type, status.value(), code.name(), path, ex.getMessage());
+        }
     }
 
-    // DataAccessException을 처리
-    // 데이터 접근 중 발생한 예외이며, HTTP 상태 코드는 500
-    @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<ErrorResponse> handleDataAccessException(DataAccessException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
-    // DuplicateKeyException을 처리
-    // 데이터베이스에서 키 중복 오류가 발생했을 때 처리하며, HTTP 상태 코드는 409
-    @ExceptionHandler(CustomDuplicateKeyException.class)
-    public ResponseEntity<ErrorResponse> handleDuplicateKeyException(CustomDuplicateKeyException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.CONFLICT);
-    }
-
-    // NoDataException을 처리
-    // 요청된 데이터가 없을 경우 발생하며, HTTP 상태 코드는 404
-    @ExceptionHandler(NoDataException.class)
-    public ResponseEntity<ErrorResponse> handleNoDataException(NoDataException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND);
-    }
-
-    // ZeroAffectedRowException을 처리
-    // 데이터베이스 작업에서 영향받은 행이 없는 경우 발생하며, HTTP 상태 코드는 409
-    @ExceptionHandler(ZeroAffectedRowException.class)
-    public ResponseEntity<ErrorResponse> handleZeroAffectedRowException(ZeroAffectedRowException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.CONFLICT);
-    }
-
-    // UnauthorizedException을 처리
-    // 인증 코드 입력 실패로 발생하며, HTTP 상태 코드는 400
-    @ExceptionHandler(UnauthorizedException.class)
-    public ResponseEntity<ErrorResponse> handleUnauthorizedException(UnauthorizedException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.UNAUTHORIZED);
-    }
-
-    // 토큰이 유효하지 않은 경우
-    @ExceptionHandler(CustomUnauthorizedException.class)
-    public ResponseEntity<ErrorResponse> handleCustomUnauthorizedException(CustomUnauthorizedException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.UNAUTHORIZED);
-    }
-
-
-    // VerificationException을 처리(login상태는 유지)
-    // 인증코드 입력 불일치,패스워드 불일치 등 또는 검증 실패 시 발생하며, HTTP 상태 코드는 400
-    @ExceptionHandler(VerificationException.class)
-    public ResponseEntity<ErrorResponse> handleVerificationException(VerificationException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
-
-    // NurigoException을 처리
-    // 외부 서비스와의 통신에서 발생하는 예외로 HTTP 상태 코드는 500
-    @ExceptionHandler(NurigoException.class)
-    public ResponseEntity<ErrorResponse> handleNurigoException(NurigoException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
-    // PgException을 처리
-    // 결제 처리 중 발생하는 예외이며, HTTP 상태 코드는 500
-    @ExceptionHandler(PgException.class)
-    public ResponseEntity<ErrorResponse> handlePgException(PgException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
-    // Jwt Access exception을 처리
-    // 결제 처리 중 발생하는 예외이며, HTTP 상태 코드는 500
-    @ExceptionHandler(JwtAccessException.class)
-    public ResponseEntity<ErrorResponse> handleJwtAccessException(JwtAccessException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-
-    // UnsupportedEncodingException을 처리
-    // 지원되지 않는 인코딩이 사용된 경우 발생하며, HTTP 상태 코드는 501
-    @ExceptionHandler(UnsupportedEncodingException.class)
-    public ResponseEntity<ErrorResponse> handleUnsupportedEncodingException(UnsupportedEncodingException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.NOT_IMPLEMENTED);
-    }
-
-    // NotFoundException을 처리
-    // 요청된 리소스를 찾을 수 없는 경우 발생하며, HTTP 상태 코드는 404
-    @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFoundException(NotFoundException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND);
-    }
-
-    // BadRequestException을 처리
-    // 클라이언트의 요청이 잘못된 경우 발생하며, HTTP 상태 코드는 400
-    @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ErrorResponse> handleBadRequestException(BadRequestException ex) {
-        return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
-
-    // MaxUploadSizeExceededException 처리
-    //업로드 파일 크기가 application.properties에 정의한 최대 size초과시 발생
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public ResponseEntity<ErrorResponse> handleMaxSizeException(MaxUploadSizeExceededException ex) {
-        String customMessage = "업로드 파일 크기가 허용된 최대 크기를 초과했습니다.";
-        return buildErrorResponse(customMessage, HttpStatus.PAYLOAD_TOO_LARGE);
-    }
-
-    // 공통적으로 ErrorResponse를 생성하여 반환하는 메서드
-    // 이 메서드는 예외 메시지와 HTTP 상태 코드를 받아 응답 객체를 생성 
-    private ResponseEntity<ErrorResponse> buildErrorResponse(String message, HttpStatus status) {
-        // ErrorResponse 객체 생성
-        ErrorResponse errorResponse = new ErrorResponse(
-            status.value(),                // HTTP 상태 코드
-            status.getReasonPhrase(),      // HTTP 상태 설명 (예: BAD_REQUEST)
-            message != null ? message : "에러가 발생했습니다." // 에러 메시지
-        );
-        // ResponseEntity 반환
-        return ResponseEntity.status(status).body(errorResponse);
+    private String safeMessage(String primary, String fallback) {
+        if (primary != null && !primary.isBlank()) return primary;
+        if (fallback != null && !fallback.isBlank()) return fallback;
+        return "에러가 발생했습니다.";
     }
 }

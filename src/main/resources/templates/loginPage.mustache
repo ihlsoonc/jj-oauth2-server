@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로그인 Page</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 50px;
+      margin: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      text-align: left;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    .extra {
+      margin-top: 10px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .msg {
+      font-size: 12px;
+      margin: 10px 0 0 0;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+    .msg-error {
+      background: #ffecec;
+      color: #b30000;
+      border: 1px solid #ffb3b3;
+    }
+    .msg-ok {
+      background: #e9fff1;
+      color: #0b6b2a;
+      border: 1px solid #b9f2cc;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>로그인</h1>
+    <hr />
+
+    <!-- ✅ 로그인 실패/로그아웃 메시지 (컨트롤러에서 error/logout boolean을 내려주면 표시됨) -->
+    {{#error}}
+      <div class="msg msg-error">로그인 실패: 아이디/비밀번호를 확인하세요.</div>
+    {{/error}}
+
+    {{#logout}}
+      <div class="msg msg-ok">로그아웃 되었습니다.</div>
+    {{/logout}}
+
+    <!-- ✅ 핵심: /login POST -->
+    <form action="/login" method="post">
+      <!-- Spring Security 기본 파라미터 -->
+      <input type="text" name="username" placeholder="아이디" required />
+      <input type="password" name="password" placeholder="비밀번호" required />
+
+      <!-- ✅ Mustache 방식 CSRF (가장 안전한 형태) -->
+      <input type="hidden" name="{{_csrf.parameterName}}" value="{{_csrf.token}}" />
+
+      <input type="submit" value="로그인" />
+    </form>
+
+    <div class="extra">
+      <a href="/join">회원가입</a>
+    </div>
+  </div>
+</body>
+</html>

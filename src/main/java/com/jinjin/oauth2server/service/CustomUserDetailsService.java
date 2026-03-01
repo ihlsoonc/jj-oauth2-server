@@ -10,8 +10,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.jinjin.oauth2server.entity.UserEntity;
-import com.jinjin.oauth2server.repository.UserRepository;
+import com.jinjin.oauth2server.oauth2.entity.UserEntity;
+import com.jinjin.oauth2server.oauth2.repository.UserRepository;
 
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,34 +25,40 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final UserRepository userRepository;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        log.info("🔍 [로그인 시도] username: {}", username);        
-        UserEntity entity = userRepository.findByMobile(username)           // vue에서 mobile번호로 로그인 함
-        // UserEntity entity = userRepository.findByUsername(username)
+    public UserDetails loadUserByUsername(String mobile) throws UsernameNotFoundException {
+        log.info("🔍 [로그인 시도] mobile: {}", mobile);
+
+        UserEntity entity = userRepository.findByMobile(mobile)
                 .orElseThrow(() -> {
-                    log.warn("❌ [로그인 실패] 사용자를 찾을 수 없음: {}", username);
-                    return new UsernameNotFoundException("사용자를 찾을 수 없습니다: " + username);
+                    log.warn("❌ [로그인 실패] 사용자를 찾을 수 없음: {}", mobile);
+                    return new UsernameNotFoundException("사용자를 찾을 수 없습니다: " + mobile);
                 });
-                List<GrantedAuthority> authorities;
-                if (entity.getRoles() != null) {
-                    authorities = List.of(new SimpleGrantedAuthority("ROLE_" + entity.getRoles()));
-                } else {
-                    authorities = List.of(); // 권한 없음 처리
-                }
-                
-                UserDetails userDetails = new User(
-                    entity.getUsername(),                     // username
-                    entity.getPassword(),                     // password
-                    // true,                                 // enabled (임시로 true 하드코딩)
-                    // true,                       // accountNonExpired (임시로 true 하드코딩)
-                    // true,                   // credentialsNonExpired (임시로 true 하드코딩)
-                    // true,                        // accountNonLocked (임시로 true 하드코딩)
-                    authorities
-                );
-                
-        log.info("✅ [로그인 성공] username: {}, authorities : {}", userDetails.getUsername(), userDetails.getAuthorities());
+
+        // ✅ ROLE_ 중복 방지 + null/blank 방어
+        List<GrantedAuthority> authorities;
+        String role = entity.getRoles();
+        if (role != null && !role.isBlank()) {
+            String roleValue = role.startsWith("ROLE_") ? role : "ROLE_" + role;
+            authorities = List.of(new SimpleGrantedAuthority(roleValue));
+        } else {
+            authorities = List.of();
+        }
+
+        // ✅ username에 UUID(=entity.getId() 또는 entity.getUsername())를 넣으면 sub로 쓰기 좋음
+        // 현재 entity.getUsername()이 UUID로 세팅되는 구조라면 그대로 둬도 됨.
+        String principalName = (entity.getId() != null && !entity.getId().isBlank())
+                ? entity.getId()
+                : entity.getUsername(); // fallback
+
+        UserDetails userDetails = new User(
+                principalName,          // ✅ sub로 쓰기 좋은 값(UUID)
+                entity.getPassword(),
+                authorities
+        );
+
+        log.info("✅ [로그인 성공] principalName: {}, authorities: {}",
+                userDetails.getUsername(), userDetails.getAuthorities());
 
         return userDetails;
     }
-    
 }

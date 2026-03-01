@@ -4,42 +4,38 @@
 # quasar build 후 spring boot와 같은 port를 사용하는 경우에는 주석처리한다.
 # Spring Security의 Cors설정에서 allowed Origin에서 사용
 client:
- web-ports:
-  # - 9005
-  # - 3000
+  env: dev
+
+  web-ports:
+    - 9001
+
+  allowed-origins:
+    - http://localhost:9001
 
 # sql과 파라메터를 로깅하려면 yes 아니면 no
 sqlLogging: "yes"
 
-# SecurityCongig.java에서 permitAll,및 jwt filter exclude할 path정의
 security:
   permit-all-paths:
-    # - /oauth2/authorize"
     - /login
     - /join
     - /register
-    - /css/**
-    - /icons/**
-    - /images/**
-    - /favicon.ico
-    - /error/**
+    - /error
+    - /.well-known/**
+
+spring:
+  security:
+    debug: true
+
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.web.authentication.ui: TRACE
+    org.springframework.security.oauth2.jwt: TRACE
+    org.springframework.security.oauth2.server.resource: TRACE
+    com.jinjin.oauth2server: DEBUG
 
 
 
-# JWT 관련 설정
-jwt:
-  secret: "1@Ml9demE7lEwK#zc3v5X!d29yM6s8@j#DYSycrhk0fYm1HdU!TyGv14SSIpdf"    # JWT 토큰 서명에 사용할 비밀 키
-  accessTokenExpiration: 300000                          # 1시간 설정, Access Token의 유효 기간 (밀리초 기준, 2시간 7200000)
-  refreshTokenExpiration: 864000000                        # 1일 설정, Refresh Token의 유효 기간 (밀리초 기준, 10일 864000000)
-  cookieMaxAge: 864000                                     # 1일 설정, Refresh Token을 담은 쿠키의 유효 기간 (초 기준, 10일 864000)
-
-
-# CoolSMS API 설정
-coolsms:
-  apiKey: "NCS547958B8DCD89"                                    # CoolSMS API 키
-  apiSecretKey: "0FC78662787861FB62E9349FDA63A75B"              # CoolSMS API 시크릿 키
-  provider: "https://api.coolsms.co.kr"                         # CoolSMS API 제공 URL
-  sender: "024475967"                                           # 발신자 번호
-  expirationTimeInMinutes: 3                                    # 인증번호 유효 시간 (분)
-  # sendProfileKey : "66fd8d80344a5bb4b28f85ee02cd378178bacf8e" # 사용하지 않는 발송 프로필 키
 

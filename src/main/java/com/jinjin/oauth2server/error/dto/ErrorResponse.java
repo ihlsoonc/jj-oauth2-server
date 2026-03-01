@@ -1,45 +1,39 @@
 package com.jinjin.oauth2server.error.dto;
 
-import lombok.Getter;
-import java.util.HashMap;
-import java.util.Map;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+
+import java.time.Instant;
+// import java.util.HashMap;
+// import java.util.Map;
 
 /**
- * 오류 발생시 client에 반환하는 표준 response형태를 정의한 클래스 
+ * 오류 발생시 client에 반환하는 표준 response
  */
 @Getter
+@Builder
 @AllArgsConstructor
 public class ErrorResponse {
-    private int status;       // HTTP 상태 코드 (예: 400, 404, 500)
-    private String errorCode; // 에러 코드 (예: "Bad Request", "Not Found")
-    private String message;   // 에러 메시지 (예: "요청이 잘못되었습니다.")
+
+    private final boolean success;
+    private final int status;        // HTTP 상태 코드
+    private final String error;      // 에러 타입 (예: "Bad Request")
+    private final String message;    // 상세 메시지
+    private final String path;       // 요청 경로
+    private final Instant timestamp; // 발생 시간
 
     /**
-     * ErrorResponse 객체를 JSON 문자열로 반환
-     *
-     * @return JSON 문자열
+     * ✅ factory method (실무에서 가장 많이 씀)
      */
-    public String toJson() {
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            return objectMapper.writeValueAsString(this);
-        } catch (Exception e) {
-            throw new RuntimeException("Error converting ErrorResponse to JSON", e);
-        }
-    }
-
-    /**
-     * ErrorResponse 객체를 Map으로 반환
-     *
-     * @return Map<String, Object> 형태로 변환된 데이터
-     */
-    public Map<String, Object> toMap() {
-        Map<String, Object> map = new HashMap<>();
-        map.put("status", this.status);
-        map.put("errorCode", this.errorCode);
-        map.put("message", this.message);
-        return map;
+    public static ErrorResponse of(int status, String error, String message, String path) {
+        return ErrorResponse.builder()
+                .success(false)
+                .status(status)
+                .error(error)
+                .message(message)
+                .path(path)
+                .timestamp(Instant.now())
+                .build();
     }
 }
